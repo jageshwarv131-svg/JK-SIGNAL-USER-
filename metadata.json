@@ -1,0 +1,6 @@
+{
+  "name": "JK SIGNAL",
+  "description": "Floating Signal App with Supabase backend",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
