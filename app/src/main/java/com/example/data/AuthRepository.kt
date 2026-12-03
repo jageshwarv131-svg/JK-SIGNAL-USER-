@@ -3,6 +3,7 @@ package com.example.data
 import android.content.Context
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import retrofit2.HttpException
 
 class AuthRepository(context: Context) {
     private val prefs = context.getSharedPreferences("jk_signal_auth", Context.MODE_PRIVATE)
@@ -24,6 +25,9 @@ class AuthRepository(context: Context) {
             } else {
                 Result.failure(Exception("Authentication failed: invalid response"))
             }
+        } catch (e: HttpException) {
+            val errorBody = e.response()?.errorBody()?.string()
+            Result.failure(Exception("HTTP ${e.code()}: ${errorBody ?: e.message()}"))
         } catch (e: Exception) {
             Result.failure(e)
         }
