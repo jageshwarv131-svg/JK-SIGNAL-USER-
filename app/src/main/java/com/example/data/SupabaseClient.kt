@@ -12,9 +12,9 @@ object SupabaseClient {
     private val supabaseUrl: String
         get() = try {
             val url = BuildConfig.SUPABASE_URL
-            if (url.isBlank() || url.contains("your-supabase-project")) "https://xyzexample.supabase.co" else url
+            if (url.isBlank() || url.contains("your-supabase-project") || url.contains("your-project.supabase.co")) "https://ysdxnqictecfjvwuppuz.supabase.co" else url
         } catch (e: Exception) {
-            "https://xyzexample.supabase.co"
+            "https://ysdxnqictecfjvwuppuz.supabase.co"
         }
 
     private val supabaseAnonKey: String
