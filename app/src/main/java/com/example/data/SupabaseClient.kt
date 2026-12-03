@@ -22,9 +22,9 @@ object SupabaseClient {
             val key = BuildConfig.SUPABASE_ANON_KEY
             val pubKey = BuildConfig.SUPABASE_PUBLISHABLE_KEY
             when {
-                !key.isBlank() && !key.contains("your-anon-key") -> key
-                !pubKey.isBlank() && !pubKey.contains("your-publishable-key") -> pubKey
-                else -> "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                !pubKey.isBlank() && pubKey.startsWith("sb_publishable_") -> pubKey
+                !key.isBlank() && key.startsWith("eyJ") -> key
+                else -> throw IllegalStateException("Valid Supabase public API key is missing")
             }
         } catch (e: Exception) {
             "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
@@ -48,7 +48,7 @@ object SupabaseClient {
                 if (!token.isNullOrBlank()) {
                     requestBuilder.header("Authorization", "Bearer $token")
                 } else {
-                    requestBuilder.header("Authorization", "Bearer $supabaseAnonKey")
+                    // No user session token before login; apikey header is sufficient.
                 }
                 chain.proceed(requestBuilder.build())
             }
